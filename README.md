@@ -29,3 +29,11 @@ The following placeholders need real content before the site is complete:
 - **`github.com/[your-username]`** — GitHub profile link (appears in the hero, side projects, and contact footer)
 
 All placeholders are in `src/components/RightNow.astro` and `src/components/Contact.astro`. The GitHub link also appears in `src/components/Hero.astro`.
+
+## Analytics
+
+The site uses **Microsoft Clarity** for free heatmaps, session recordings, and user insights.
+
+Set the `PUBLIC_CLARITY_ID` environment variable in Cloudflare Pages (Settings > Environment variables) to your Clarity project ID. Clarity loads only when this variable is set.
+
+Cloudflare Web Analytics is also available via the Cloudflare dashboard (injected automatically when enabled).
