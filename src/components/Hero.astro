@@ -1,0 +1,134 @@
+---
+---
+
+<section id="top" class="hero container">
+  <div class="hero__content">
+    <div class="hero__label">Senior software engineer &middot; Riyadh</div>
+    <h1 class="hero__headline">Eight years building apps where <span class="hero__green-italic">money moves.</span></h1>
+    <p class="hero__intro">I build and lead banking, loyalty and payment products used by hundreds of thousands of people, from the first line of code to the app stores. Then I stay on after launch until the numbers improve.</p>
+    <div class="hero__actions">
+      <a href="mailto:gafar.yahya.abdalkreem@gmail.com" class="btn-primary">Email me</a>
+      <a href="#work" class="link-underline">See what I&rsquo;ve shipped</a>
+      <a href="/resume/Gafar_Yahya_Abdalkreem_Resume_Mobile.pdf" download class="link-underline">Download my resume</a>
+      <a href="https://github.com/" class="link-underline">Peek at my code</a>
+    </div>
+  </div>
+  <div class="hero__stamp-wrap">
+    <div class="hero__stamp">
+      <span class="hero__stamp-number">8+</span>
+      <span class="hero__stamp-label">years<br>in production</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: 48px;
+    padding-bottom: 88px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: flex-end;
+  }
+
+  .hero__content {
+    flex: 1 1 640px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .hero__label {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+
+  .hero__headline {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(46px, 7.4vw, 108px);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+
+  .hero__green-italic {
+    font-style: italic;
+    color: var(--green);
+  }
+
+  .hero__intro {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.55;
+    max-width: 660px;
+    color: var(--body-text);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    align-items: center;
+    font-weight: 600;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 15px 26px;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    color: var(--paper);
+    background: var(--green);
+  }
+
+  .link-underline {
+    border-bottom: 2px solid var(--ink);
+    padding: 4px 0;
+  }
+
+  .hero__stamp-wrap {
+    flex: 0 1 230px;
+    display: flex;
+    justify-content: center;
+    padding: 12px 0;
+  }
+
+  .hero__stamp {
+    width: 210px;
+    height: 210px;
+    border: 3px solid var(--green);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transform: rotate(-7deg);
+    color: var(--green);
+  }
+
+  .hero__stamp-number {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .hero__stamp-label {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.35;
+    margin-top: 4px;
+  }
+</style>

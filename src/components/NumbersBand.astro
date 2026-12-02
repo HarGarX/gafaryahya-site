@@ -1,0 +1,49 @@
+---
+import { numbers } from '../data/numbers';
+---
+
+<section aria-label="Results" class="numbers-band">
+  <div class="numbers-band__inner container">
+    {numbers.map((n) => (
+      <div class="numbers-band__item">
+        <span class="numbers-band__big">{n.big}</span>
+        <span class="numbers-band__small">{n.small}</span>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .numbers-band {
+    background: var(--green);
+    color: var(--paper);
+  }
+
+  .numbers-band__inner {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 32px;
+  }
+
+  .numbers-band__item {
+    flex: 1 1 230px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .numbers-band__big {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 72px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .numbers-band__small {
+    font-size: 16px;
+    color: #DCE8E1;
+  }
+</style>

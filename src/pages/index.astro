@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import NumbersBand from '../components/NumbersBand.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import HowIWork from '../components/HowIWork.astro';
+import Career from '../components/Career.astro';
+import Tools from '../components/Tools.astro';
+import RightNow from '../components/RightNow.astro';
+import BeforeAllThis from '../components/BeforeAllThis.astro';
+import Contact from '../components/Contact.astro';
+import ProjectModal from '../components/ProjectModal.astro';
+import { projects } from '../data/projects';
+---
+
+<Layout>
+  <div class="page-paper">
+    <Header />
+    <Hero />
+    <NumbersBand />
+
+    <section id="work" class="work container">
+      <h2 class="work__heading">Things I&rsquo;m proud of.</h2>
+      <p class="work__intro">Each one started with a business problem, not a technology choice. Open any of them for the full story.</p>
+      <div class="work__list">
+        {projects.map((p) => <ProjectCard project={p} />)}
+        <div class="work__bottom-rule"></div>
+      </div>
+    </section>
+
+    <HowIWork />
+    <Career />
+    <Tools />
+    <RightNow />
+    <BeforeAllThis />
+  </div>
+
+  <Contact />
+  <ProjectModal />
+</Layout>
+
+<style>
+  .page-paper {
+    background: var(--paper);
+    padding-bottom: 96px;
+  }
+
+  .work {
+    padding-top: 104px;
+    padding-bottom: 24px;
+  }
+
+  .work__heading {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .work__intro {
+    margin: 0 0 48px;
+    font-size: 19px;
+    color: var(--muted);
+    max-width: 600px;
+  }
+
+  .work__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .work__bottom-rule {
+    border-top: 3px solid var(--ink);
+  }
+</style>

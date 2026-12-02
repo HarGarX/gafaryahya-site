@@ -1,0 +1,185 @@
+---
+---
+
+<section id="contact" class="contact">
+  <div class="contact__inner container">
+    <h2 class="contact__heading">Say hello. <span class="contact__mint-italic">I mean it.</span></h2>
+    <p class="contact__intro">Whether there&rsquo;s a role, a question about something I built, or just a good idea, I&rsquo;d like to hear from you. Pick whichever sounds like you.</p>
+
+    <div class="contact__cards">
+      <div class="contact__card">
+        <div class="contact__card-label">Hiring</div>
+        <h3 class="contact__card-title">Let&rsquo;s talk about the role.</h3>
+        <p class="contact__card-body">Senior engineering at a bank, fintech or retailer. I can start the conversation with a quick call.</p>
+        <a href="mailto:gafar.yahya.abdalkreem@gmail.com?subject=About%20a%20role" class="contact__card-link">Start the conversation &rarr;</a>
+      </div>
+      <div class="contact__card">
+        <div class="contact__card-label">Coffee</div>
+        <h3 class="contact__card-title">Let me invite you to a coffee.</h3>
+        <p class="contact__card-body">My treat, no agenda needed. If you&rsquo;re in Riyadh, or happy to chat online, I&rsquo;m always up for a friendly talk about software, careers or ideas.</p>
+        <a href="mailto:gafar.yahya.abdalkreem@gmail.com?subject=Coffee%20invite%20accepted" class="contact__card-link">Accept the invite &rarr;</a>
+      </div>
+      <div class="contact__card">
+        <div class="contact__card-label">Rumble</div>
+        <h3 class="contact__card-title">Let&rsquo;s have an ideas royal rumble.</h3>
+        <p class="contact__card-body">You bring your wildest idea, I bring mine. We throw them all in the ring, and whichever is left standing, we build together just for fun.</p>
+        <a href="mailto:gafar.yahya.abdalkreem@gmail.com?subject=Ideas%20royal%20rumble" class="contact__card-link">Enter the ring &rarr;</a>
+      </div>
+    </div>
+
+    <p class="contact__language">I speak English and Arabic, but I listen in every language. So don&rsquo;t hesitate and write to me in yours. It&rsquo;s a slippery slope anyway.</p>
+
+    <div class="contact__links">
+      <span class="contact__links-label">Resume (PDF):</span>
+      <a href="/resume/Gafar_Yahya_Abdalkreem_Resume_Mobile.pdf" download class="contact__link">Mobile focus</a>
+      <a href="/resume/Gafar_Yahya_Abdalkreem_Resume_Backend.pdf" download class="contact__link">Backend focus</a>
+      <a href="https://github.com/" class="contact__link">GitHub: github.com/[your-username]</a>
+      <a href="https://linkedin.com/in/gafar-yahya" class="contact__link">LinkedIn</a>
+      <a href="mailto:gafar.yahya.abdalkreem@gmail.com" class="contact__link contact__link--plain">gafar.yahya.abdalkreem@gmail.com</a>
+    </div>
+
+    <div class="contact__footer">Gafar Yahya Abdalkreem &middot; Riyadh, Saudi Arabia &middot; Arabic (native), English (professional)</div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .contact__inner {
+    padding-top: 96px;
+    padding-bottom: 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .contact__heading {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(40px, 6.4vw, 92px);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    max-width: 960px;
+  }
+
+  .contact__mint-italic {
+    font-style: italic;
+    color: var(--mint);
+  }
+
+  .contact__intro {
+    margin: 0;
+    font-size: 20px;
+    max-width: 640px;
+    color: var(--muted-dark-light);
+  }
+
+  .contact__cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .contact__card {
+    flex: 1 1 300px;
+    min-width: 0;
+    border-top: 2px solid var(--paper);
+    padding: 24px 32px 32px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .contact__card:last-child {
+    padding-right: 0;
+  }
+
+  .contact__card-label {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mint);
+  }
+
+  .contact__card-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .contact__card-body {
+    margin: 0;
+    color: var(--muted-dark-light);
+  }
+
+  .contact__card-link {
+    color: var(--paper);
+    font-weight: 600;
+    border-bottom: 2px solid var(--paper);
+    padding: 4px 0;
+  }
+
+  .contact__card-link:hover {
+    color: var(--mint);
+    border-color: var(--mint);
+  }
+
+  .contact__language {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1.35;
+    max-width: 760px;
+    color: var(--paper);
+  }
+
+  .contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 32px;
+    font-weight: 600;
+    align-items: center;
+    border-top: 1px solid #4A443A;
+    padding-top: 28px;
+  }
+
+  .contact__links-label {
+    color: var(--muted-dark);
+    font-weight: 500;
+  }
+
+  .contact__link {
+    color: var(--paper);
+    border-bottom: 2px solid var(--paper);
+    padding: 4px 0;
+  }
+
+  .contact__link:hover {
+    color: var(--mint);
+    border-color: var(--mint);
+  }
+
+  .contact__link--plain {
+    border-bottom: none;
+  }
+
+  .contact__footer {
+    font-size: 14px;
+    color: var(--muted-dark);
+  }
+
+  @media (max-width: 600px) {
+    .contact__card {
+      padding-right: 0;
+    }
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+import { roles } from '../data/roles';
+---
+
+<section id="career" class="career container">
+  <h2 class="career__heading">Career, in order.</h2>
+  <div class="career__list">
+    {roles.map((r) => (
+      <div class="career__row">
+        <div class="career__dates">{r.dates}</div>
+        <div class="career__org-wrap">
+          <div class="career__org">{r.org}</div>
+          <div class="career__role">{r.role}</div>
+        </div>
+        <div class="career__line">{r.line}</div>
+      </div>
+    ))}
+    <div class="career__bottom-rule"></div>
+  </div>
+</section>
+
+<style>
+  .career {
+    padding-top: 88px;
+    padding-bottom: 24px;
+  }
+
+  .career__heading {
+    margin: 0 0 40px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .career__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .career__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 32px;
+    padding: 20px 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  .career__dates {
+    flex: 0 0 190px;
+    font-weight: 600;
+    color: var(--green);
+  }
+
+  .career__org-wrap {
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+
+  .career__org {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  .career__role {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .career__line {
+    flex: 2 1 380px;
+    min-width: 0;
+    color: var(--body-text);
+  }
+
+  .career__bottom-rule {
+    border-top: 1px solid var(--ink);
+  }
+</style>

@@ -1,0 +1,137 @@
+---
+import { sideProjects } from '../data/sideProjects';
+import { certProgress } from '../data/config';
+---
+
+<section id="now" class="now container">
+  <h2 class="now__heading">Right now.</h2>
+  <p class="now__updated">Updated December 2026.</p>
+  <div class="now__grid">
+    <div class="now__col now__col--wide">
+      <h3 class="now__label">Side projects, built on my own time</h3>
+      <p class="now__tagline">I like building things I wish already existed.</p>
+      {sideProjects.map((sp) => (
+        <div class="now__project">
+          <div class="now__project-name">{sp.name}</div>
+          <div class="now__project-desc">{sp.description}</div>
+        </div>
+      ))}
+      <a href="https://github.com/" class="now__github-link">Read the code on GitHub &rarr;</a>
+    </div>
+    <div class="now__col now__col--narrow">
+      <h3 class="now__label">Reading</h3>
+      <div class="now__project">
+        <div class="now__project-name">[Book or paper title]</div>
+        <div class="now__project-desc">[Author] &middot; [why it matters to your work]</div>
+      </div>
+    </div>
+    <div class="now__col now__col--narrow">
+      <h3 class="now__label">Studying for</h3>
+      <div class="now__project">
+        <div class="now__project-name">[Certification name]</div>
+        <div class="now__project-desc">[Issuer] &middot; aiming for [Month Year]</div>
+      </div>
+      <div class="now__progress-track">
+        <div class="now__progress-bar" style={`width:${certProgress}%`}></div>
+      </div>
+      <div class="now__progress-label">In progress, {certProgress}% done</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .now {
+    padding-top: 96px;
+    padding-bottom: 24px;
+  }
+
+  .now__heading {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .now__updated {
+    margin: 0 0 40px;
+    color: var(--muted);
+  }
+
+  .now__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 48px;
+  }
+
+  .now__col {
+    border-top: 3px solid var(--ink);
+    padding-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .now__col--wide {
+    flex: 2 1 420px;
+    min-width: 0;
+  }
+
+  .now__col--narrow {
+    flex: 1 1 240px;
+    min-width: 0;
+    gap: 16px;
+  }
+
+  .now__label {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+
+  .now__tagline {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .now__project-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+  }
+
+  .now__project-desc {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .now__github-link {
+    font-weight: 600;
+    border-bottom: 2px solid var(--ink);
+    align-self: flex-start;
+    padding: 2px 0;
+  }
+
+  .now__progress-track {
+    height: 10px;
+    background: var(--gallery-fill);
+  }
+
+  .now__progress-bar {
+    height: 100%;
+    background: var(--green);
+  }
+
+  .now__progress-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--green);
+  }
+</style>

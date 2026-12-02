@@ -1,0 +1,121 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project: p } = Astro.props;
+---
+
+<article class="project-card">
+  <div class="project-card__num">{p.num}</div>
+  <div class="project-card__meta">
+    <h3 class="project-card__title">{p.title}</h3>
+    <span class="project-card__org">{p.org}</span>
+    <span class="project-card__tagline">{p.tagline}</span>
+  </div>
+  <div class="project-card__body">
+    <p><strong>The situation.</strong> {p.situation}</p>
+    <p><strong>What changed.</strong> {p.change}</p>
+    <p class="project-card__note">{p.note}</p>
+    <button
+      class="project-card__btn"
+      type="button"
+      data-open-project={p.id}
+      aria-haspopup="dialog"
+    >
+      Read the full story &rarr;
+    </button>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    border-top: 3px solid var(--ink);
+    padding: 36px 0 48px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 56px;
+  }
+
+  .project-card__num {
+    flex: 0 0 120px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 96px;
+    line-height: 0.9;
+    color: var(--green);
+  }
+
+  .project-card__meta {
+    flex: 1 1 280px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .project-card__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  .project-card__org {
+    font-weight: 600;
+    color: var(--green);
+  }
+
+  .project-card__tagline {
+    color: var(--muted);
+  }
+
+  .project-card__body {
+    flex: 2 1 460px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .project-card__body p {
+    margin: 0;
+  }
+
+  .project-card__note {
+    color: var(--muted);
+  }
+
+  .project-card__btn {
+    margin-top: 6px;
+    background: var(--ink);
+    color: var(--paper);
+    border: 0;
+    padding: 13px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  .project-card__btn:hover {
+    background: var(--green);
+  }
+
+  @media (max-width: 600px) {
+    .project-card__num {
+      flex: 0 0 80px;
+      font-size: 64px;
+    }
+
+    .project-card__title {
+      font-size: 28px;
+    }
+  }
+</style>

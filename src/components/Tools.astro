@@ -1,0 +1,52 @@
+---
+---
+
+<section class="tools container">
+  <h2 class="tools__heading">Tools, kept short.</h2>
+  <div class="tools__body">
+    <p class="tools__primary">Flutter and Dart for apps. Node.js and TypeScript for the systems behind them. PostgreSQL and Redis for data.</p>
+    <p class="tools__secondary">Also used in production: Java and NestJS, Docker and Kubernetes, Splunk, Sentry and Grafana for monitoring, HyperPay and Apple Pay for payments, and the T24 core banking platform.</p>
+  </div>
+</section>
+
+<style>
+  .tools {
+    padding-top: 72px;
+    padding-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 64px;
+    align-items: baseline;
+  }
+
+  .tools__heading {
+    flex: 1 1 320px;
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(30px, 3.6vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .tools__body {
+    flex: 2 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .tools__primary {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 26px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .tools__secondary {
+    margin: 0;
+    color: var(--muted);
+  }
+</style>
