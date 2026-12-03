@@ -3,6 +3,11 @@ export interface ProjectResult {
   small: string;
 }
 
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
 export interface Project {
   id: string;
   num: string;
@@ -17,6 +22,7 @@ export interface Project {
   role: string;
   tools: string[];
   gallery: string[];
+  links: ProjectLink[];
 }
 
 export const projects: Project[] = [
@@ -48,6 +54,7 @@ export const projects: Project[] = [
     role: 'Senior Software Engineer. I lead development and coordinate rollouts with the vendor and the bank’s core-banking teams.',
     tools: ['Flutter', 'Express.js', 'OpenShift', 'Kubernetes', 'Splunk', 'AppDynamics', 'T24', 'API Connect'],
     gallery: [],
+    links: [],
   },
   {
     id: 'iktissab',
@@ -76,6 +83,7 @@ export const projects: Project[] = [
     role: 'Senior Software Engineer. I led the rebuild with a team of two developers.',
     tools: ['Flutter', 'HyperPay', 'Apple Pay', 'CodeMagic', 'Firebase Analytics', 'Crashlytics', 'SQL'],
     gallery: [],
+    links: [],
   },
   {
     id: 'laps',
@@ -105,6 +113,7 @@ export const projects: Project[] = [
     role: 'Senior Software Engineer, remote. Part-time at first, then full-time.',
     tools: ['Node.js', 'Express.js', 'PostgreSQL', 'Redis', 'Bull', 'Recharge', 'Shopify', 'Sentry', 'Grafana', 'DigitalOcean'],
     gallery: [],
+    links: [],
   },
   {
     id: 'jwava',
@@ -128,6 +137,7 @@ export const projects: Project[] = [
     role: 'Senior Software Engineer, owning the backend architecture.',
     tools: ['NestJS', 'Java', 'Redis', 'AWS', 'Elasticsearch', 'REST APIs'],
     gallery: [],
+    links: [],
   },
   {
     id: 'maxpay',
@@ -149,6 +159,7 @@ export const projects: Project[] = [
     role: 'Software Engineer, working on both the app and the server.',
     tools: ['Flutter', 'Java Spring Boot', 'CodeMagic', 'Azure DevOps'],
     gallery: [],
+    links: [],
   },
   {
     id: 'yalla',
@@ -171,5 +182,6 @@ export const projects: Project[] = [
     role: 'Software Engineer.',
     tools: ['Mobile apps', 'Angular', 'Socket.io', 'SunmiSDK', 'VerifoneSDK'],
     gallery: [],
+    links: [],
   },
 ];

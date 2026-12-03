@@ -1,22 +1,23 @@
 ---
+import { site } from '../data/site';
 ---
 
 <section id="top" class="hero container">
   <div class="hero__content">
-    <div class="hero__label">Senior software engineer &middot; Riyadh</div>
-    <h1 class="hero__headline">Eight years building apps where <span class="hero__green-italic">money moves.</span></h1>
-    <p class="hero__intro">I build and lead banking, loyalty and payment products used by hundreds of thousands of people, from the first line of code to the app stores. Then I stay on after launch until the numbers improve.</p>
+    <div class="hero__label">{site.heroLabel}</div>
+    <h1 class="hero__headline">{site.heroHeadline} <span class="hero__green-italic">{site.heroHeadlineAccent}</span></h1>
+    <p class="hero__intro">{site.heroIntro}</p>
     <div class="hero__actions">
-      <a href="mailto:gafar.yahya.abdalkreem@gmail.com" class="btn-primary">Email me</a>
+      <a href={`mailto:${site.email}`} class="btn-primary">Email me</a>
       <a href="#work" class="link-underline">See what I&rsquo;ve shipped</a>
-      <a href="/resume/Gafar_Yahya_Abdalkreem_Resume_Mobile.pdf" download class="link-underline">Download my resume</a>
-      <a href="https://github.com/" class="link-underline">Peek at my code</a>
+      <a href={site.resumeMobile} download class="link-underline">Download my resume</a>
+      <a href={site.githubUrl} class="link-underline">Peek at my code</a>
     </div>
   </div>
   <div class="hero__stamp-wrap">
     <div class="hero__stamp">
-      <span class="hero__stamp-number">8+</span>
-      <span class="hero__stamp-label">years<br>in production</span>
+      <span class="hero__stamp-number">{site.heroStampNumber}</span>
+      <span class="hero__stamp-label">{site.heroStampLabel}<br>{site.heroStampLabel2}</span>
     </div>
   </div>
 </section>

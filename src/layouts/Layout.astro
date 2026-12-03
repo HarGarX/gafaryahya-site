@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { site } from '../data/site';
 import { roles } from '../data/roles';
 
 interface Props {
@@ -8,30 +9,30 @@ interface Props {
 }
 
 const {
-  title = 'Gafar Yahya | Senior Software Engineer, Riyadh',
-  description = 'Senior software engineer with eight years building banking, loyalty and payment apps in Riyadh, Saudi Arabia. Flutter, Node.js, TypeScript. Available for senior engineering roles.',
+  title = site.seoTitle,
+  description = site.seoDescription,
 } = Astro.props;
 
-const canonical = 'https://gafaryahya.com/';
+const canonical = `${site.domain}/`;
 
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   '@id': canonical + '#person',
-  name: 'Gafar Yahya Abdalkreem',
-  alternateName: 'Gafar Yahya',
+  name: site.name,
+  alternateName: site.shortName,
   givenName: 'Gafar',
   familyName: 'Yahya Abdalkreem',
-  jobTitle: 'Senior Software Engineer',
+  jobTitle: site.jobTitle,
   description: 'Senior software engineer specialising in banking, loyalty and payment applications. Eight years building mobile and backend systems used by hundreds of thousands of people.',
   url: canonical,
-  image: canonical + 'og-image.png',
-  email: 'mailto:gafar.yahya.abdalkreem@gmail.com',
+  image: `${site.domain}${site.ogImage}`,
+  email: `mailto:${site.email}`,
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Riyadh',
-    addressRegion: 'Riyadh',
-    addressCountry: 'SA',
+    addressLocality: site.location,
+    addressRegion: site.location,
+    addressCountry: site.countryCode,
   },
   nationality: { '@type': 'Country', name: 'Sudan' },
   worksFor: {
@@ -63,7 +64,7 @@ const personSchema = {
     description: r.line,
   })),
   sameAs: [
-    'https://linkedin.com/in/gafar-yahya',
+    site.linkedinUrl,
   ],
 };
 
@@ -72,7 +73,7 @@ const websiteSchema = {
   '@type': 'WebSite',
   '@id': canonical + '#website',
   url: canonical,
-  name: 'Gafar Yahya — Senior Software Engineer',
+  name: `${site.shortName} — ${site.jobTitle}`,
   description,
   author: { '@id': canonical + '#person' },
   inLanguage: 'en',
@@ -101,7 +102,7 @@ const profilePageSchema = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="author" content="Gafar Yahya Abdalkreem" />
+    <meta name="author" content={site.name} />
     <meta name="theme-color" content="#F2ECDF" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -111,7 +112,7 @@ const profilePageSchema = {
     <link rel="manifest" href="/site.webmanifest" />
 
     <meta name="geo.region" content="SA-01" />
-    <meta name="geo.placename" content="Riyadh" />
+    <meta name="geo.placename" content={site.location} />
     <meta name="geo.position" content="24.7136;46.6753" />
     <meta name="ICBM" content="24.7136, 46.6753" />
 
@@ -119,20 +120,20 @@ const profilePageSchema = {
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="https://gafaryahya.com/og-image.png" />
+    <meta property="og:image" content={`${site.domain}${site.ogImage}`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Gafar Yahya — Senior Software Engineer, Riyadh" />
+    <meta property="og:image:alt" content={`${site.shortName} — ${site.jobTitle}, ${site.location}`} />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content="Gafar Yahya" />
+    <meta property="og:site_name" content={site.shortName} />
     <meta property="profile:first_name" content="Gafar" />
     <meta property="profile:last_name" content="Yahya Abdalkreem" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://gafaryahya.com/og-image.png" />
-    <meta name="twitter:image:alt" content="Gafar Yahya — Senior Software Engineer, Riyadh" />
+    <meta name="twitter:image" content={`${site.domain}${site.ogImage}`} />
+    <meta name="twitter:image:alt" content={`${site.shortName} — ${site.jobTitle}, ${site.location}`} />
 
     <link rel="sitemap" href="/sitemap-index.xml" />
 

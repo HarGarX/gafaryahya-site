@@ -1,4 +1,5 @@
 ---
+import { site } from '../data/site';
 ---
 
 <footer id="contact" class="contact" role="contentinfo">
@@ -7,38 +8,28 @@
     <p class="contact__intro">Whether there&rsquo;s a role, a question about something I built, or just a good idea, I&rsquo;d like to hear from you. Pick whichever sounds like you.</p>
 
     <div class="contact__cards">
-      <div class="contact__card">
-        <div class="contact__card-label">Hiring</div>
-        <h3 class="contact__card-title">Let&rsquo;s talk about the role.</h3>
-        <p class="contact__card-body">Senior engineering at a bank, fintech or retailer. I can start the conversation with a quick call.</p>
-        <a href="mailto:gafar.yahya.abdalkreem@gmail.com?subject=About%20a%20role" class="contact__card-link">Start the conversation &rarr;</a>
-      </div>
-      <div class="contact__card">
-        <div class="contact__card-label">Coffee</div>
-        <h3 class="contact__card-title">Let me invite you to a coffee.</h3>
-        <p class="contact__card-body">My treat, no agenda needed. If you&rsquo;re in Riyadh, or happy to chat online, I&rsquo;m always up for a friendly talk about software, careers or ideas.</p>
-        <a href="mailto:gafar.yahya.abdalkreem@gmail.com?subject=Coffee%20invite%20accepted" class="contact__card-link">Accept the invite &rarr;</a>
-      </div>
-      <div class="contact__card">
-        <div class="contact__card-label">Rumble</div>
-        <h3 class="contact__card-title">Let&rsquo;s have an ideas royal rumble.</h3>
-        <p class="contact__card-body">You bring your wildest idea, I bring mine. We throw them all in the ring, and whichever is left standing, we build together just for fun.</p>
-        <a href="mailto:gafar.yahya.abdalkreem@gmail.com?subject=Ideas%20royal%20rumble" class="contact__card-link">Enter the ring &rarr;</a>
-      </div>
+      {site.contactCards.map((card) => (
+        <div class="contact__card">
+          <div class="contact__card-label">{card.label}</div>
+          <h3 class="contact__card-title">{card.title}</h3>
+          <p class="contact__card-body">{card.body}</p>
+          <a href={`mailto:${site.email}?subject=${encodeURIComponent(card.emailSubject)}`} class="contact__card-link">{card.linkText}</a>
+        </div>
+      ))}
     </div>
 
-    <p class="contact__language">I speak English and Arabic, but I listen in every language. So don&rsquo;t hesitate and write to me in yours. It&rsquo;s a slippery slope anyway.</p>
+    <p class="contact__language">{site.contactLanguageLine}</p>
 
     <div class="contact__links">
       <span class="contact__links-label">Resume (PDF):</span>
-      <a href="/resume/Gafar_Yahya_Abdalkreem_Resume_Mobile.pdf" download class="contact__link">Mobile focus</a>
-      <a href="/resume/Gafar_Yahya_Abdalkreem_Resume_Backend.pdf" download class="contact__link">Backend focus</a>
-      <a href="https://github.com/" class="contact__link">GitHub: github.com/[your-username]</a>
-      <a href="https://linkedin.com/in/gafar-yahya" class="contact__link" rel="me">LinkedIn</a>
-      <a href="mailto:gafar.yahya.abdalkreem@gmail.com" class="contact__link contact__link--plain">gafar.yahya.abdalkreem@gmail.com</a>
+      <a href={site.resumeMobile} download class="contact__link">Mobile focus</a>
+      <a href={site.resumeBackend} download class="contact__link">Backend focus</a>
+      <a href={site.githubUrl} class="contact__link">GitHub</a>
+      <a href={site.linkedinUrl} class="contact__link" rel="me">LinkedIn</a>
+      <a href={`mailto:${site.email}`} class="contact__link contact__link--plain">{site.email}</a>
     </div>
 
-    <p class="contact__footer">Gafar Yahya Abdalkreem &middot; Riyadh, Saudi Arabia &middot; Arabic (native), English (professional)</p>
+    <p class="contact__footer">{site.name} &middot; {site.location}, {site.country} &middot; {site.languages}</p>
   </div>
 </footer>
 

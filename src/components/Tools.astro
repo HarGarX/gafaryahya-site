@@ -1,11 +1,12 @@
 ---
+import { site } from '../data/site';
 ---
 
 <section class="tools container">
   <h2 class="tools__heading">Tools, kept short.</h2>
   <div class="tools__body">
-    <p class="tools__primary">Flutter and Dart for apps. Node.js and TypeScript for the systems behind them. PostgreSQL and Redis for data.</p>
-    <p class="tools__secondary">Also used in production: Java and NestJS, Docker and Kubernetes, Splunk, Sentry and Grafana for monitoring, HyperPay and Apple Pay for payments, and the T24 core banking platform.</p>
+    <p class="tools__primary">{site.toolsPrimary}</p>
+    <p class="tools__secondary">{site.toolsSecondary}</p>
   </div>
 </section>
 
