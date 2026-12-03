@@ -1,11 +1,11 @@
 ---
 import { sideProjects } from '../data/sideProjects';
-import { certProgress } from '../data/config';
+import { site } from '../data/site';
 ---
 
 <section id="now" class="now container">
   <h2 class="now__heading">Right now.</h2>
-  <p class="now__updated">Updated December 2026.</p>
+  <p class="now__updated">Updated {site.rightNowUpdated}.</p>
   <div class="now__grid">
     <div class="now__col now__col--wide">
       <h3 class="now__label">Side projects, built on my own time</h3>
@@ -14,27 +14,28 @@ import { certProgress } from '../data/config';
         <div class="now__project">
           <div class="now__project-name">{sp.name}</div>
           <div class="now__project-desc">{sp.description}</div>
+          <button class="now__read-more" type="button" data-open-side-project={sp.id}>Read more &rarr;</button>
         </div>
       ))}
-      <a href="https://github.com/" class="now__github-link">Read the code on GitHub &rarr;</a>
+      <a href={site.githubUrl} class="now__github-link">Read the code on GitHub &rarr;</a>
     </div>
     <div class="now__col now__col--narrow">
       <h3 class="now__label">Reading</h3>
       <div class="now__project">
-        <div class="now__project-name">[Book or paper title]</div>
-        <div class="now__project-desc">[Author] &middot; [why it matters to your work]</div>
+        <div class="now__project-name">{site.reading.title}</div>
+        <div class="now__project-desc">{site.reading.description}</div>
       </div>
     </div>
     <div class="now__col now__col--narrow">
       <h3 class="now__label">Studying for</h3>
       <div class="now__project">
-        <div class="now__project-name">[Certification name]</div>
-        <div class="now__project-desc">[Issuer] &middot; aiming for [Month Year]</div>
+        <div class="now__project-name">{site.studying.title}</div>
+        <div class="now__project-desc">{site.studying.description}</div>
       </div>
       <div class="now__progress-track">
-        <div class="now__progress-bar" style={`width:${certProgress}%`}></div>
+        <div class="now__progress-bar" style={`width:${site.certProgress}%`}></div>
       </div>
-      <div class="now__progress-label">In progress, {certProgress}% done</div>
+      <div class="now__progress-label">In progress, {site.certProgress}% done</div>
     </div>
   </div>
 </section>
@@ -133,5 +134,24 @@ import { certProgress } from '../data/config';
     font-size: 14px;
     font-weight: 600;
     color: var(--green);
+  }
+
+  .now__read-more {
+    background: none;
+    border: none;
+    border-bottom: 2px solid var(--ink);
+    padding: 2px 0;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    align-self: flex-start;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .now__read-more:hover {
+    color: var(--green);
+    border-color: var(--green);
   }
 </style>

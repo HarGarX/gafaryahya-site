@@ -1,5 +1,6 @@
 ---
 import { projects } from '../data/projects';
+import { site } from '../data/site';
 ---
 
 <dialog id="project-dialog" class="modal" aria-label="Project details">
@@ -65,9 +66,20 @@ import { projects } from '../data/projects';
         </div>
       </div>
 
+      {p.links.length > 0 && (
+        <div class="modal__links">
+          <h3 class="modal__section-label">Links</h3>
+          <div class="modal__links-list">
+            {p.links.map((link) => (
+              <a href={link.url} target="_blank" rel="noopener" class="modal__link-item">{link.label} &#x2197;</a>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div class="modal__footer">
         <a
-          href={`mailto:gafar.yahya.abdalkreem@gmail.com?subject=${encodeURIComponent('About ' + p.title)}`}
+          href={`mailto:${site.email}?subject=${encodeURIComponent('About ' + p.title)}`}
           class="modal__footer-cta"
         >
           Ask me about this project
@@ -360,6 +372,33 @@ import { projects } from '../data/projects';
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .modal__links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .modal__links-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .modal__link-item {
+    font-weight: 600;
+    border: 1px solid var(--ink);
+    padding: 8px 16px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .modal__link-item:hover {
+    background: var(--green);
+    color: var(--paper);
+    border-color: var(--green);
   }
 
   .modal__footer {
