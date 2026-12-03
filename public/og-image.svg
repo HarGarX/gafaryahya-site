@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#F2ECDF"/>
-  <text x="80" y="240" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="72" letter-spacing="-3" fill="#17140F">Gafar Yahya</text>
-  <text x="80" y="330" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="48" letter-spacing="-2" fill="#17140F">Senior Software Engineer</text>
-  <text x="80" y="400" font-family="'Helvetica Neue', Arial, sans-serif" font-size="28" fill="#5E574A">Eight years building banking, loyalty and payment apps.</text>
-  <text x="80" y="450" font-family="'Helvetica Neue', Arial, sans-serif" font-size="28" fill="#5E574A">Based in Riyadh.</text>
-  <rect x="80" y="500" width="120" height="6" fill="#0E5A43"/>
+  <text x="80" y="200" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="80" letter-spacing="-3" fill="#17140F">Gafar Yahya</text>
+  <text x="80" y="290" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="48" letter-spacing="-2" fill="#17140F">Senior Software Engineer</text>
+  <text x="80" y="370" font-family="'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#5E574A">Eight years building banking, loyalty and payment apps.</text>
+  <text x="80" y="412" font-family="'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#5E574A">Flutter &middot; Node.js &middot; TypeScript</text>
+  <rect x="80" y="460" width="120" height="6" fill="#0E5A43"/>
+  <text x="80" y="530" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="22" fill="#0E5A43">Riyadh, Saudi Arabia</text>
+  <text x="80" y="570" font-family="'Helvetica Neue', Arial, sans-serif" font-size="20" fill="#A9A391">gafaryahya.com</text>
 </svg>

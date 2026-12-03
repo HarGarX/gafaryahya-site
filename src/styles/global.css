@@ -85,6 +85,22 @@ img {
   border: 0;
 }
 
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 24px;
+  font-weight: 600;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 8px;
+  color: var(--paper);
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;

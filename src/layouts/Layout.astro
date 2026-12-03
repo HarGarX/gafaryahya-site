@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { roles } from '../data/roles';
 
 interface Props {
   title?: string;
@@ -8,51 +9,130 @@ interface Props {
 
 const {
   title = 'Gafar Yahya | Senior Software Engineer, Riyadh',
-  description = 'Senior software engineer with eight years building banking, loyalty and payment apps. Based in Riyadh.',
+  description = 'Senior software engineer with eight years building banking, loyalty and payment apps in Riyadh, Saudi Arabia. Flutter, Node.js, TypeScript. Available for senior engineering roles.',
 } = Astro.props;
 
 const canonical = 'https://gafaryahya.com/';
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': canonical + '#person',
+  name: 'Gafar Yahya Abdalkreem',
+  alternateName: 'Gafar Yahya',
+  givenName: 'Gafar',
+  familyName: 'Yahya Abdalkreem',
+  jobTitle: 'Senior Software Engineer',
+  description: 'Senior software engineer specialising in banking, loyalty and payment applications. Eight years building mobile and backend systems used by hundreds of thousands of people.',
+  url: canonical,
+  image: canonical + 'og-image.png',
+  email: 'mailto:gafar.yahya.abdalkreem@gmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Riyadh',
+    addressRegion: 'Riyadh',
+    addressCountry: 'SA',
+  },
+  nationality: { '@type': 'Country', name: 'Sudan' },
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Bank Albilad',
+    url: 'https://www.bankalbilad.com',
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Alneelain University',
+  },
+  knowsAbout: [
+    'Flutter', 'Dart', 'Node.js', 'TypeScript', 'Java', 'NestJS',
+    'PostgreSQL', 'Redis', 'Docker', 'Kubernetes', 'Mobile App Development',
+    'Payment Systems', 'Banking Software', 'Fintech', 'Software Engineering',
+    'REST APIs', 'Apple Pay Integration', 'Point of Sale Systems',
+  ],
+  knowsLanguage: [
+    { '@type': 'Language', name: 'Arabic' },
+    { '@type': 'Language', name: 'English' },
+  ],
+  hasOccupation: roles.map((r) => ({
+    '@type': 'Occupation',
+    name: r.role.split(' · ')[0],
+    occupationLocation: {
+      '@type': 'City',
+      name: (r.role.split(' · ')[1] || '').replace(', remote', ''),
+    },
+    description: r.line,
+  })),
+  sameAs: [
+    'https://linkedin.com/in/gafar-yahya',
+  ],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': canonical + '#website',
+  url: canonical,
+  name: 'Gafar Yahya — Senior Software Engineer',
+  description,
+  author: { '@id': canonical + '#person' },
+  inLanguage: 'en',
+};
+
+const profilePageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': canonical + '#profilepage',
+  url: canonical,
+  name: title,
+  description,
+  mainEntity: { '@id': canonical + '#person' },
+  dateCreated: '2024-11-01',
+  dateModified: new Date().toISOString().slice(0, 10),
+  inLanguage: 'en',
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Gafar Yahya Abdalkreem" />
 
-    <meta property="og:type" content="website" />
+    <meta name="geo.region" content="SA-01" />
+    <meta name="geo.placename" content="Riyadh" />
+    <meta name="geo.position" content="24.7136;46.6753" />
+    <meta name="ICBM" content="24.7136, 46.6753" />
+
+    <meta property="og:type" content="profile" />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="https://gafaryahya.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gafar Yahya — Senior Software Engineer, Riyadh" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Gafar Yahya" />
+    <meta property="profile:first_name" content="Gafar" />
+    <meta property="profile:last_name" content="Yahya Abdalkreem" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://gafaryahya.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Gafar Yahya — Senior Software Engineer, Riyadh" />
 
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Person',
-        name: 'Gafar Yahya Abdalkreem',
-        jobTitle: 'Senior Software Engineer',
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Riyadh',
-          addressCountry: 'SA',
-        },
-        url: 'https://gafaryahya.com',
-        sameAs: ['https://linkedin.com/in/gafar-yahya'],
-      })}
-    />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(profilePageSchema)} />
+
     <script define:vars={{ clarityId: import.meta.env.PUBLIC_CLARITY_ID }}>
       if (clarityId) {
         (function(c,l,a,r,i,t,y){
