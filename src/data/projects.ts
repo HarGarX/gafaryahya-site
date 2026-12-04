@@ -124,8 +124,10 @@ export const projects: Project[] = [
     ],
     role: 'Senior Software Engineer, remote. Part-time at first, then full-time.',
     tools: ['Node.js', 'Express.js', 'PostgreSQL', 'Redis', 'Bull', 'Recharge', 'Shopify', 'Sentry', 'Grafana', 'DigitalOcean'],
-    gallery: [],
-    links: [],
+    gallery: ['/projects/laps/screen-1.jpg', '/projects/laps/screen-2.jpg', '/projects/laps/screen-3.jpg'],
+    links: [
+      { label: 'Noor Kids', url: 'https://noorkids.com/' },
+    ],
   },
   {
     id: 'jwava',
