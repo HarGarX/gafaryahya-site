@@ -15,8 +15,8 @@ export const site = {
   countryCode: 'SA',
   languages: 'Arabic (native), English (professional)',
 
-  email: 'gafar.yahya.abdalkreem@gmail.com',
-  githubUrl: 'https://github.com/',
+  email: 'me@gafaryahya.com',
+  githubUrl: 'https://github.com/HarGarX',
   linkedinUrl: 'https://linkedin.com/in/gafar-yahya',
 
   resumeMobile: '/resume/Gafar_Yahya_Abdalkreem_Resume_Mobile.pdf',

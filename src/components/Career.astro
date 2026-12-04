@@ -9,8 +9,11 @@ import { roles } from '../data/roles';
       <div class="career__row">
         <div class="career__dates">{r.dates}</div>
         <div class="career__org-wrap">
-          <div class="career__org">{r.org}</div>
-          <div class="career__role">{r.role}</div>
+          {r.logo && <img src={r.logo} alt={`${r.org} logo`} class="career__logo" width="36" height="36" loading="lazy" />}
+          <div>
+            <div class="career__org">{r.org}</div>
+            <div class="career__role">{r.role}</div>
+          </div>
         </div>
         <div class="career__line">{r.line}</div>
       </div>
@@ -56,6 +59,15 @@ import { roles } from '../data/roles';
   .career__org-wrap {
     flex: 1 1 220px;
     min-width: 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .career__logo {
+    border-radius: 6px;
+    object-fit: contain;
+    flex-shrink: 0;
   }
 
   .career__org {

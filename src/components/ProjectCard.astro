@@ -12,7 +12,10 @@ const { project: p } = Astro.props;
   <div class="project-card__num">{p.num}</div>
   <div class="project-card__meta">
     <h3 class="project-card__title">{p.title}</h3>
-    <span class="project-card__org">{p.org}</span>
+    <span class="project-card__org">
+      {p.logo && <img src={p.logo} alt="" class="project-card__logo" width="24" height="24" loading="lazy" />}
+      {p.org}
+    </span>
     <span class="project-card__tagline">{p.tagline}</span>
   </div>
   <div class="project-card__body">
@@ -69,6 +72,15 @@ const { project: p } = Astro.props;
   .project-card__org {
     font-weight: 600;
     color: var(--green);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .project-card__logo {
+    border-radius: 4px;
+    object-fit: contain;
+    flex-shrink: 0;
   }
 
   .project-card__tagline {

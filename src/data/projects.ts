@@ -23,6 +23,7 @@ export interface Project {
   tools: string[];
   gallery: string[];
   links: ProjectLink[];
+  logo?: string;
 }
 
 export const projects: Project[] = [
@@ -31,6 +32,7 @@ export const projects: Project[] = [
     num: '01',
     title: 'AlBiladverse',
     org: 'Bank Albilad · 2025 to now',
+    logo: '/logos/bank-albilad.png',
     tagline: 'A banking app for children under 13',
     situation:
       'The project had stalled. I took it over, rebuilt the server side so it could grow, and now lead the work with the vendor and the bank’s own teams, within the bank’s compliance rules.',
@@ -53,14 +55,19 @@ export const projects: Project[] = [
     ],
     role: 'Senior Software Engineer. I lead development and coordinate rollouts with the vendor and the bank’s core-banking teams.',
     tools: ['Flutter', 'Express.js', 'OpenShift', 'Kubernetes', 'Splunk', 'AppDynamics', 'T24', 'API Connect'],
-    gallery: [],
-    links: [],
+    gallery: ['/projects/albil/screen-1.jpg', '/projects/albil/screen-2.jpg', '/projects/albil/screen-3.jpg'],
+    links: [
+      { label: 'App Store', url: 'https://apps.apple.com/sa/app/albiladverse/id6504278462' },
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.albilad.albiladverse' },
+      { label: 'Bank Albilad Kids', url: 'https://www.bankalbilad.com.sa/en/about/social-responsibility/Pages/kids-center.aspx' },
+    ],
   },
   {
     id: 'iktissab',
     num: '02',
     title: 'Iktissab',
     org: 'Al-Othaim Markets · 2023 to 2025',
+    logo: '/logos/al-othaim.png',
     tagline: 'The loyalty app of a major retailer',
     situation:
       'An older app was holding the business back. I led a two-developer team that rebuilt it in Flutter, with a structure designed to keep growing.',
@@ -82,14 +89,19 @@ export const projects: Project[] = [
     ],
     role: 'Senior Software Engineer. I led the rebuild with a team of two developers.',
     tools: ['Flutter', 'HyperPay', 'Apple Pay', 'CodeMagic', 'Firebase Analytics', 'Crashlytics', 'SQL'],
-    gallery: [],
-    links: [],
+    gallery: ['/projects/iktissab/screen-1.jpg', '/projects/iktissab/screen-2.jpg', '/projects/iktissab/screen-3.jpg'],
+    links: [
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.othaim.Iktissab' },
+      { label: 'Iktissab Web', url: 'https://iktissab.othaimmarkets.com/' },
+      { label: 'Al-Othaim Markets', url: 'https://www.othaimmarkets.com/en' },
+    ],
   },
   {
     id: 'laps',
     num: '03',
     title: 'A subscription business, automated',
     org: 'Disruptive Laps, Toronto (remote) · 2021 to 2023',
+    logo: '/logos/disruptive-laps.png',
     tagline: 'From spreadsheets and phone calls to a platform',
     situation:
       'Subscriptions ran on spreadsheets and phone calls, which meant slow work and missed or doubled deliveries.',
@@ -120,6 +132,7 @@ export const projects: Project[] = [
     num: '04',
     title: 'Tools for restaurants and shops',
     org: 'Jwava Technologies · 2022 to 2023',
+    logo: '/logos/jwava.png',
     tagline: 'The systems behind three production apps',
     situation: 'Three production apps needed a dependable engine underneath.',
     change:
@@ -136,14 +149,17 @@ export const projects: Project[] = [
     ],
     role: 'Senior Software Engineer, owning the backend architecture.',
     tools: ['NestJS', 'Java', 'Redis', 'AWS', 'Elasticsearch', 'REST APIs'],
-    gallery: [],
-    links: [],
+    gallery: ['/projects/jwava/screen-1.jpg', '/projects/jwava/screen-2.jpg'],
+    links: [
+      { label: 'Jwava', url: 'https://jwava.com/' },
+    ],
   },
   {
     id: 'maxpay',
     num: '05',
     title: 'MAX Pay',
     org: 'Maxnet Digital Services, Khartoum · 2019 to 2021',
+    logo: '/logos/maxnet.png',
     tagline: 'A payment app built from phone to server',
     situation:
       'A payment app built end to end: Flutter on the phone and Java Spring Boot behind it.',
@@ -158,14 +174,17 @@ export const projects: Project[] = [
     ],
     role: 'Software Engineer, working on both the app and the server.',
     tools: ['Flutter', 'Java Spring Boot', 'CodeMagic', 'Azure DevOps'],
-    gallery: [],
-    links: [],
+    gallery: ['/projects/maxpay/screen-1.jpg'],
+    links: [
+      { label: 'Maxnet', url: 'https://www.maxnet-sd.com/' },
+    ],
   },
   {
     id: 'yalla',
     num: '06',
     title: 'Yalla-Wash and Smart EPay Pro',
     org: 'Altkamul Altigania, Khartoum · 2018 to 2019',
+    logo: '/logos/altkamul.png',
     tagline: 'First apps in the stores, first card readers',
     situation:
       'My first professional role, where I shipped a consumer app and learned how software meets hardware at the till.',
@@ -181,7 +200,10 @@ export const projects: Project[] = [
     ],
     role: 'Software Engineer.',
     tools: ['Mobile apps', 'Angular', 'Socket.io', 'SunmiSDK', 'VerifoneSDK'],
-    gallery: [],
-    links: [],
+    gallery: ['/projects/yalla/screen-1.jpg', '/projects/yalla/screen-2.jpg', '/projects/yalla/screen-3.jpg'],
+    links: [
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.altkamul.yallawash' },
+      { label: 'Altkamul', url: 'https://www.altkamul.com/' },
+    ],
   },
 ];
