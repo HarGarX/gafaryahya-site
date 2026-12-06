@@ -2,8 +2,8 @@
 import { principles } from '../data/principles';
 ---
 
-<section class="how container">
-  <h2 class="how__heading">How I <span class="hero__green-italic">work.</span></h2>
+<section class="how container" aria-labelledby="how-heading">
+  <h2 id="how-heading" class="how__heading">How I <span class="hero__green-italic">work.</span></h2>
   <div class="how__list">
     {principles.map((p) => (
       <div class="how__item">

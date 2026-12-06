@@ -32,7 +32,7 @@ export const projects: Project[] = [
     num: '01',
     title: 'AlBiladverse',
     org: 'Bank Albilad · 2025 to now',
-    logo: '/logos/bank-albilad.png',
+    logo: '/logos/bank-albilad.webp',
     tagline: 'A banking app for children under 13',
     situation:
       'The project had stalled. I took it over, rebuilt the server side so it could grow, and now lead the work with the vendor and the bank’s own teams, within the bank’s compliance rules.',
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     num: '02',
     title: 'Iktissab',
     org: 'Al-Othaim Markets · 2023 to 2025',
-    logo: '/logos/al-othaim.png',
+    logo: '/logos/al-othaim.webp',
     tagline: 'The loyalty app of a major retailer',
     situation:
       'An older app was holding the business back. I led a two-developer team that rebuilt it in Flutter, with a structure designed to keep growing.',
@@ -101,7 +101,7 @@ export const projects: Project[] = [
     num: '03',
     title: 'A subscription business, automated',
     org: 'Disruptive Laps, Toronto (remote) · 2021 to 2023',
-    logo: '/logos/disruptive-laps.png',
+    logo: '/logos/disruptive-laps.webp',
     tagline: 'From spreadsheets and phone calls to a platform',
     situation:
       'Subscriptions ran on spreadsheets and phone calls, which meant slow work and missed or doubled deliveries.',
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     num: '04',
     title: 'Tools for restaurants and shops',
     org: 'Jwava Technologies · 2022 to 2023',
-    logo: '/logos/jwava.png',
+    logo: '/logos/jwava.webp',
     tagline: 'The systems behind three production apps',
     situation: 'Three production apps needed a dependable engine underneath.',
     change:
@@ -161,7 +161,7 @@ export const projects: Project[] = [
     num: '05',
     title: 'MAX Pay',
     org: 'Maxnet Digital Services, Khartoum · 2019 to 2021',
-    logo: '/logos/maxnet.png',
+    logo: '/logos/maxnet.webp',
     tagline: 'A payment app built from phone to server',
     situation:
       'A payment app built end to end: Flutter on the phone and Java Spring Boot behind it.',
@@ -186,7 +186,7 @@ export const projects: Project[] = [
     num: '06',
     title: 'Yalla-Wash and Smart EPay Pro',
     org: 'Altkamul Altigania, Khartoum · 2018 to 2019',
-    logo: '/logos/altkamul.png',
+    logo: '/logos/altkamul.webp',
     tagline: 'First apps in the stores, first card readers',
     situation:
       'My first professional role, where I shipped a consumer app and learned how software meets hardware at the till.',

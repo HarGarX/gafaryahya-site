@@ -3,8 +3,8 @@ import { sideProjects } from '../data/sideProjects';
 import { site } from '../data/site';
 ---
 
-<section id="now" class="now container">
-  <h2 class="now__heading">Right now.</h2>
+<section id="now" class="now container" aria-labelledby="now-heading">
+  <h2 id="now-heading" class="now__heading">Right now.</h2>
   <p class="now__updated">Updated {site.rightNowUpdated}.</p>
   <div class="now__grid">
     <div class="now__col now__col--wide">

@@ -25,7 +25,7 @@ export const site = {
   domain: 'https://gafaryahya.com',
   seoTitle: 'Gafar Yahya | Senior Software Engineer, Riyadh',
   seoDescription:
-    'Senior software engineer with eight years building banking, loyalty and payment apps in Riyadh, Saudi Arabia. Flutter, Node.js, TypeScript. Available for senior engineering roles.',
+    'Senior software engineer with eight years building banking, loyalty and payment apps in Riyadh. Flutter, Node.js, TypeScript. Open to senior roles.',
   ogImage: '/og-image.png',
 
   heroLabel: 'Senior software engineer · Riyadh',

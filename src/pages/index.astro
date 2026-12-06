@@ -21,8 +21,8 @@ import { projects } from '../data/projects';
     <Hero />
     <NumbersBand />
 
-    <section id="work" class="work container">
-      <h2 class="work__heading">Things I&rsquo;m proud of.</h2>
+    <section id="work" class="work container" aria-labelledby="work-heading">
+      <h2 id="work-heading" class="work__heading">Things I&rsquo;m proud of.</h2>
       <p class="work__intro">Each one started with a business problem, not a technology choice. Open any of them for the full story.</p>
       <div class="work__list">
         {projects.map((p) => <ProjectCard project={p} />)}

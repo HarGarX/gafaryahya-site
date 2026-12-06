@@ -2,8 +2,8 @@
 import { site } from '../data/site';
 ---
 
-<section class="before container">
-  <h2 class="before__heading">Before all this.</h2>
+<section class="before container" aria-labelledby="before-heading">
+  <h2 id="before-heading" class="before__heading">Before all this.</h2>
   <div class="before__body">
     {site.beforeAllThis.map((item) => (
       <p set:html={item} />

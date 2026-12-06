@@ -48,7 +48,7 @@ import { site } from '../data/site';
           {sp.gallery.length > 0
             ? sp.gallery.map((src) => (
                 <div class="modal__gallery-frame">
-                  <img src={src} alt="" loading="lazy" />
+                  <img src={src} alt={'Screenshot of ' + sp.name} loading="lazy" />
                 </div>
               ))
             : ['Screenshot 1', 'Screenshot 2', 'Screenshot 3'].map((label) => (
@@ -91,6 +91,9 @@ import { site } from '../data/site';
     panels.forEach((p) => (p.hidden = p.dataset.sidePanel !== id));
     dialog.showModal();
     dialog.scrollTop = 0;
+    if (typeof window.trackClarity === 'function') {
+      window.trackClarity('side_project_opened', 'side_project_name', id);
+    }
     const closeBtn = dialog.querySelector<HTMLElement>('[data-side-panel]:not([hidden]) [data-close-side-modal]');
     closeBtn?.focus();
   }

@@ -9,7 +9,7 @@ import { site } from '../data/site';
       <div class="modal__header">
         <div class="modal__header-meta">
           <span class="modal__org">
-            {p.logo && <img src={p.logo} alt="" class="modal__org-logo" width="48" height="48" />}
+            {p.logo && <img src={p.logo} alt={p.org.split(' · ')[0] + ' logo'} class="modal__org-logo" width="48" height="48" />}
             {p.num} &middot; {p.org}
           </span>
           <h2 class="modal__title">{p.title}</h2>
@@ -60,7 +60,7 @@ import { site } from '../data/site';
           {p.gallery.length > 0
             ? p.gallery.map((src) => (
                 <div class="modal__gallery-frame">
-                  <img src={src} alt="" loading="lazy" />
+                  <img src={src} alt={'Screenshot of ' + p.title} loading="lazy" />
                 </div>
               ))
             : ['Screenshot 1', 'Screenshot 2', 'Screenshot 3'].map((label) => (
@@ -103,6 +103,9 @@ import { site } from '../data/site';
     panels.forEach((p) => (p.hidden = p.dataset.projectPanel !== id));
     dialog.showModal();
     dialog.scrollTop = 0;
+    if (typeof window.trackClarity === 'function') {
+      window.trackClarity('project_opened', 'project_name', id);
+    }
     const closeBtn = dialog.querySelector<HTMLElement>('[data-project-panel]:not([hidden]) [data-close-modal]');
     closeBtn?.focus();
   }

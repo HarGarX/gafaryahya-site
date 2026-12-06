@@ -13,7 +13,7 @@ const { project: p } = Astro.props;
   <div class="project-card__meta">
     <h3 class="project-card__title">{p.title}</h3>
     <span class="project-card__org">
-      {p.logo && <img src={p.logo} alt="" class="project-card__logo" width="44" height="44" loading="lazy" />}
+      {p.logo && <img src={p.logo} alt={p.org.split(' · ')[0] + ' logo'} class="project-card__logo" width="44" height="44" loading="lazy" />}
       {p.org}
     </span>
     <span class="project-card__tagline">{p.tagline}</span>

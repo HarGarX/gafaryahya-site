@@ -2,10 +2,10 @@
 import { site } from '../data/site';
 ---
 
-<section id="top" class="hero container">
+<section id="top" class="hero container" aria-labelledby="hero-heading">
   <div class="hero__content">
     <div class="hero__label">{site.heroLabel}</div>
-    <h1 class="hero__headline">{site.heroHeadline} <span class="hero__green-italic">{site.heroHeadlineAccent}</span></h1>
+    <h1 id="hero-heading" class="hero__headline">{site.heroHeadline} <span class="hero__green-italic">{site.heroHeadlineAccent}</span></h1>
     <p class="hero__intro">{site.heroIntro}</p>
     <div class="hero__actions">
       <a href={`mailto:${site.email}`} class="btn-primary">Email me</a>
@@ -133,3 +133,21 @@ import { site } from '../data/site';
     margin-top: 4px;
   }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('.hero__actions a').forEach((link) => {
+    link.addEventListener('click', () => {
+      const text = link.textContent?.trim() || 'unknown';
+      const eventMap: Record<string, string> = {
+        'Email me': 'hero_email_clicked',
+        "See what I’ve shipped": 'hero_work_clicked',
+        'Download my resume': 'hero_resume_downloaded',
+        'Peek at my code': 'hero_github_clicked',
+      };
+      const eventName = eventMap[text] || 'hero_cta_clicked';
+      if (typeof window.trackClarity === 'function') {
+        window.trackClarity(eventName, 'hero_cta', text);
+      }
+    });
+  });
+</script>

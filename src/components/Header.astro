@@ -39,3 +39,14 @@ import { site } from '../data/site';
     font-weight: 500;
   }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('.nav a').forEach((link) => {
+    link.addEventListener('click', () => {
+      const section = link.textContent?.trim() || 'unknown';
+      if (typeof window.trackClarity === 'function') {
+        window.trackClarity('nav_clicked', 'nav_section', section);
+      }
+    });
+  });
+</script>

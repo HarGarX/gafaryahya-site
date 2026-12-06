@@ -2,8 +2,8 @@
 import { roles } from '../data/roles';
 ---
 
-<section id="career" class="career container">
-  <h2 class="career__heading">Career, in order.</h2>
+<section id="career" class="career container" aria-labelledby="career-heading">
+  <h2 id="career-heading" class="career__heading">Career, in order.</h2>
   <div class="career__list">
     {roles.map((r) => (
       <div class="career__row">

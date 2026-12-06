@@ -174,3 +174,29 @@ import { site } from '../data/site';
     }
   }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('.contact__card-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      const label = link.closest('.contact__card')?.querySelector('.contact__card-label')?.textContent?.trim() || 'unknown';
+      if (typeof window.trackClarity === 'function') {
+        window.trackClarity('contact_email_clicked', 'contact_type', label);
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('.contact__links .contact__link').forEach((link) => {
+    link.addEventListener('click', () => {
+      const text = link.textContent?.trim() || 'unknown';
+      let eventName = 'contact_link_clicked';
+      if (text.includes('Mobile')) eventName = 'resume_mobile_downloaded';
+      else if (text.includes('Backend')) eventName = 'resume_backend_downloaded';
+      else if (text.includes('GitHub')) eventName = 'github_clicked';
+      else if (text.includes('LinkedIn')) eventName = 'linkedin_clicked';
+      else if (text.includes('@')) eventName = 'email_clicked';
+      if (typeof window.trackClarity === 'function') {
+        window.trackClarity(eventName, 'contact_link', text);
+      }
+    });
+  });
+</script>

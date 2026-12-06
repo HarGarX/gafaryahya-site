@@ -1,6 +1,9 @@
 {
   "name": "Gafar Yahya — Senior Software Engineer",
   "short_name": "Gafar Yahya",
+  "start_url": "/",
+  "description": "Portfolio of Gafar Yahya, a senior software engineer in Riyadh.",
+  "lang": "en",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
