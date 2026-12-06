@@ -5,4 +5,7 @@ export default defineConfig({
   site: 'https://gafaryahya.com',
   output: 'static',
   integrations: [sitemap()],
+  build: {
+    inlineStylesheets: 'always',
+  },
 });

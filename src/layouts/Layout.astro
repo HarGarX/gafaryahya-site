@@ -3,6 +3,9 @@ import '../styles/global.css';
 import { site } from '../data/site';
 import { roles } from '../data/roles';
 import fraunces700Url from '@fontsource/fraunces/files/fraunces-latin-700-normal.woff2?url';
+import fraunces700iUrl from '@fontsource/fraunces/files/fraunces-latin-700-italic.woff2?url';
+import sourceSans400Url from '@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2?url';
+import sourceSans600Url from '@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -121,6 +124,9 @@ const breadcrumbSchema = {
     <meta name="theme-color" content="#F2ECDF" />
 
     <link rel="preload" href={fraunces700Url} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fraunces700iUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sourceSans400Url} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sourceSans600Url} as="font" type="font/woff2" crossorigin />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
