@@ -48,7 +48,7 @@ import { site } from '../data/site';
           {sp.gallery.length > 0
             ? sp.gallery.map((src) => (
                 <div class="modal__gallery-frame">
-                  <img src={src} alt={'Screenshot of ' + sp.name} loading="lazy" />
+                  <img src={src} alt={'Screenshot of ' + sp.name} width="640" height="480" loading="lazy" />
                 </div>
               ))
             : ['Screenshot 1', 'Screenshot 2', 'Screenshot 3'].map((label) => (
