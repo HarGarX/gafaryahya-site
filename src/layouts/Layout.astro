@@ -184,6 +184,18 @@ const breadcrumbSchema = {
             window.clarity('set', key, value);
           }
         }
+        // Mirror every Clarity event as a Sentry breadcrumb for correlated debugging
+        try {
+          var hub = window.__SENTRY__ && window.__SENTRY__.hub;
+          if (hub) {
+            hub.addBreadcrumb({
+              category: 'ui.clarity',
+              message: eventName,
+              data: key && value ? { [key]: value } : undefined,
+              level: 'info',
+            });
+          }
+        } catch (e) {}
       };
     </script>
   </head>
