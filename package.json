@@ -12,6 +12,7 @@
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource/fraunces": "^5.3.0",
     "@fontsource/source-sans-3": "^5.3.1",
+    "@sentry/astro": "^11.24.0",
     "astro": "^7.4.1"
   }
 }
